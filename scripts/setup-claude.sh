@@ -10,6 +10,8 @@ CLAUDE_MCP_FILE="${CLAUDE_MCP_FILE:-$HOME/.claude/mcp.json}"
 CODEX_CONFIG_FILE="${CODEX_CONFIG_FILE:-$HOME/.codex/config.toml}"
 CLAUDE_COMMANDS_DIR="${CLAUDE_COMMANDS_DIR:-$HOME/.claude/commands}"
 CODEX_SKILLS_DIR="${CODEX_SKILLS_DIR:-$HOME/.codex/skills}"
+CLAUDE_RW_COMMAND="$PROJECT_DIR/commands/rw.md"
+CODEX_RW_SKILL="$PROJECT_DIR/skills/rw/SKILL.md"
 
 echo "Readywater MCP setup"
 echo "Project: $PROJECT_DIR"
@@ -24,7 +26,7 @@ if [ ! -f "$DIST_COMBINED" ]; then
   npm --prefix "$PROJECT_DIR" run build
 fi
 
-mkdir -p "$(dirname "$CLAUDE_MCP_FILE")" "$(dirname "$CODEX_CONFIG_FILE")" "$CLAUDE_COMMANDS_DIR" "$CODEX_SKILLS_DIR"
+mkdir -p "$(dirname "$CLAUDE_MCP_FILE")" "$(dirname "$CODEX_CONFIG_FILE")" "$CLAUDE_COMMANDS_DIR" "$CODEX_SKILLS_DIR/rw"
 
 if [ -f "$CLAUDE_MCP_FILE" ]; then
   cp "$CLAUDE_MCP_FILE" "$CLAUDE_MCP_FILE.backup.$(date +%Y%m%d-%H%M%S)"
@@ -68,7 +70,17 @@ codex = codex
 fs.writeFileSync(codexPath, `${codex}\n\n${block}`);
 NODE
 
+if [ -f "$CLAUDE_RW_COMMAND" ]; then
+  cp "$CLAUDE_RW_COMMAND" "$CLAUDE_COMMANDS_DIR/rw.md"
+fi
+
+if [ -f "$CODEX_RW_SKILL" ]; then
+  cp "$CODEX_RW_SKILL" "$CODEX_SKILLS_DIR/rw/SKILL.md"
+fi
+
 echo "Registered Claude Code MCP: $CLAUDE_MCP_FILE"
 echo "Registered Codex MCP: $CODEX_CONFIG_FILE"
 echo "Registered Readywater MCP server path: $DIST_COMBINED"
+echo "Installed Claude slash command: $CLAUDE_COMMANDS_DIR/rw.md"
+echo "Installed Codex skill: $CODEX_SKILLS_DIR/rw/SKILL.md"
 echo "Restart Claude Code and Codex to load the server."

@@ -41,6 +41,8 @@ Claude Code와 Codex에 등록:
 
 - Claude Code: `readywater`
 - Codex: `[mcp_servers.readywater]`
+- Claude Code slash command: `/rw`
+- Codex skill: `$rw` or `rw`
 
 Codex/Claude Code를 완전히 재시작하면 새 MCP가 로드됩니다.
 
@@ -81,6 +83,8 @@ npm run smoke:mcp
 
 ## Example Uses
 
+- `/rw 체육 교구를 티처몰과 아이스크림몰에서 비교해줘`
+- `$rw 초등 5학년 체육 교구 100만원 예산으로 구성해줘`
 - `체육 교구를 티처몰과 아이스크림몰에서 비교해줘`
 - `초등 5학년 체육 교구 100만원 예산으로 구성해줘`
 - `환경교육 수업 준비물을 두 몰에서 추천해줘`
