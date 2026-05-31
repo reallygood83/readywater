@@ -1,0 +1,49 @@
+{
+  "name": "readywater",
+  "version": "0.1.0",
+  "description": "티처몰 + 아이스크림몰 통합 교사용 쇼핑 MCP 서버",
+  "type": "module",
+  "main": "dist/combined.js",
+  "bin": {
+    "readywater": "dist/combined.js",
+    "readywater-mcp": "dist/combined.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/combined.ts",
+    "start": "node dist/combined.js",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "smoke:mcp": "node scripts/smoke-combined.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "readywater",
+    "iscream",
+    "teachermall",
+    "티처몰",
+    "학급운영",
+    "교구",
+    "claude",
+    "shopping"
+  ],
+  "author": "Personal Use",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.9.0",
+    "cheerio": "^1.0.0",
+    "lru-cache": "^10.2.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
